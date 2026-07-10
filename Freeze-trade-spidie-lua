@@ -6,7 +6,7 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local isMobile = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
 
-local oldGui = playerGui:FindFirstChild("SPIDIEHub")
+local oldGui = playerGui:FindFirstChild("SPIDIEHUB")
 if oldGui then
 	oldGui:Destroy()
 end
@@ -328,3 +328,10 @@ UserInputService.InputChanged:Connect(function(input)
 			)
 		end
 	end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = false
+	end
+end)
